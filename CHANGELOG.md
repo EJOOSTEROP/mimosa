@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 <!-- insertion marker -->
 ## [Unreleased]
+## [0.10.0] 2026-12-09
+### Changed
+- Require duckdb >=1.5.6,<2 and dlt ^1.33.0. MotherDuck no longer accepts DuckDB 1.3.x and older, which stopped loads.
+  (dlt's motherduck extra does not allow DuckDB 2 yet; MotherDuck supports 1.5.x until May 2027.)
+- Python upper bound <3.15, required by dlt.
+- Install dbt-duckdb in the dbt venv through dlt instead of calling pip directly (works when dlt uses uv).
 ## [0.9.0] 2025-06-04
 ### Changed
 - Remove Python upper version limit (was <3.13)
