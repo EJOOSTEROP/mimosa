@@ -167,9 +167,9 @@ class GEI:
 
         logger.debug("Starting to obtain a dbt venv.")
         venv = dlt.dbt.get_venv(pipeline)
-        venv.run_module(
-            "pip", "install", "dbt-duckdb"
-        )  # TODO: this does not always need to be a fixed version (20230926)
+        # get_venv already installs dbt-duckdb; add_dependencies uses whichever installer dlt picked (pip or uv),
+        # so this also works in venvs created without pip.
+        venv.add_dependencies(["dbt-duckdb"])
 
         # get runner, optionally pass the venv
         logger.debug("Getting the path for dbt transformations.")
