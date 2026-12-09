@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 <!-- insertion marker -->
 ## [Unreleased]
+### Added
+- GitHub workflow that publishes to PyPI (trusted publishing) when a `v*` tag is pushed.
+
 ## [0.10.0] 2026-12-09
 ### Changed
 - Require duckdb >=1.5.6,<2 and dlt ^1.33.0. MotherDuck no longer accepts DuckDB 1.3.x and older, which stopped loads.
