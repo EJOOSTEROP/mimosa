@@ -111,8 +111,6 @@ class GEI:
     ):
         """Runs the landing pipeline."""
         pipeline = dlt.pipeline(
-            export_schema_path="src/mimosa/schemas/export",
-            import_schema_path="src/mimosa/schemas/import",
             pipeline_name=self.pipeline_name,
             destination=self.destination,
             dataset_name="landing",
