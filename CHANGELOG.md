@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 <!-- insertion marker -->
 ## [Unreleased]
 
+## [0.11.0] 2026-12-28
+### Added
+- Send a Sentry warning ("GIE returned no gas storage data") when the GIE API returns no data. Such a run loads nothing
+  but does not fail. The request is not retried.
+
 ## [0.10.2] 2026-12-28
 ### Fixed
 - Report the mimosa version as the Sentry release (`ternyxmimosa@0.10.2`). dlt replaced it with its own version.
