@@ -91,12 +91,17 @@ class GEI:
         url = f"{self.api_url}?{api_query}"
         logger.debug(url)
 
+        row_count = 0
+
         # TODO: the pagination is not working
         while True:
             response = requests.get(url, headers=self.api_headers)
             response.raise_for_status()
             logger.debug(response)
-            yield response.json().get("data")
+            payload = response.json()
+            data = payload.get("data")
+            row_count += len(data or [])
+            yield data
 
             # stop requesting pages if the last element was already older than initial value
             # note: incremental will skip those items anyway, we just do not want to use the api limits
@@ -110,6 +115,9 @@ class GEI:
             if "next" not in response.links:
                 break
             url = response.links["next"]["url"]
+
+        if row_count == 0:
+            _warn_empty_load(gas_date, payload)
 
     def run_landing_pipeline(
         self, gas_date=None, to_gas_date=None, reporting_update=True
@@ -192,6 +200,26 @@ class GEI:
                 f"with status {m.status} "
                 f"and message {m.message}."
             )
+
+
+def _warn_empty_load(gas_date, payload):
+    """Sends a Sentry warning that the API returned no data.
+
+    An empty answer is not an error for dlt, so the run would otherwise look successful. It is not retried.
+
+    Args:
+        gas_date (date): The requested gas day, or None if the latest available data was requested.
+        payload (dict): The JSON response. Everything except the data field is added to the warning.
+    """
+    requested = gas_date.strftime("%Y-%m-%d") if gas_date else "latest"
+    details = {key: value for key, value in payload.items() if key != "data"}
+    logger.warning(f"GIE returned no gas storage data (gas day: {requested}): {details}")
+
+    with sentry_sdk.new_scope() as scope:
+        scope.set_tag("gas_day", requested)
+        scope.set_context("GIE response", details)
+        # Keep this text constant, so Sentry groups all empty loads in one issue.
+        scope.capture_message("GIE returned no gas storage data", level="warning")
 
 
 def _get_dbt_transform_path():
