@@ -11,21 +11,26 @@ import sentry_sdk
 from dlt.sources.helpers import requests
 from dotenv import find_dotenv, load_dotenv
 from loguru import logger
+from sentry_sdk.scope import add_global_event_processor
 
 from mimosa.utilities import MissingEnvironmentVariableError, daterange
 
 _ = load_dotenv(find_dotenv())
 
-version = importlib.metadata.version("ternyxmimosa")
-sentry_sdk.init(
-    # ...
-    # By default the SDK will try to use the SENTRY_RELEASE
-    # environment variable, or infer a git commit
-    # SHA as release, however you may want to set
-    # something more human-readable.
-    release="ternyxmimosa@v"
-    + version,
-)
+# Sentry only orders releases by version if the name is <package>@<version>, without a "v".
+SENTRY_RELEASE = "ternyxmimosa@" + importlib.metadata.version("ternyxmimosa")
+sentry_sdk.init(release=SENTRY_RELEASE)
+
+
+@add_global_event_processor
+def _set_sentry_release(event, _hint):
+    """Reports the mimosa version as the Sentry release.
+
+    dlt initializes Sentry again when a pipeline is created, with the dlt version as the release. Event processors
+    are kept when that happens. The dlt version remains available in the dlt_version tag.
+    """
+    event["release"] = SENTRY_RELEASE
+    return event
 
 
 class GEI:
