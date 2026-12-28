@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 <!-- insertion marker -->
 ## [Unreleased]
+
+## [0.10.1] 2026-12-28
+### Fixed
+- Stop passing dlt import/export schema paths. They do not exist in Cloud Run, so every cold start raised a
+  "schema will be overwritten" warning in Sentry. dlt restores the schema from the destination.
 ### Added
 - GitHub workflow that publishes to PyPI (trusted publishing) when a `v*` tag is pushed.
 
