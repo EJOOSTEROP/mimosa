@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 <!-- insertion marker -->
 ## [Unreleased]
 
+## [0.10.2] 2026-12-28
+### Fixed
+- Report the mimosa version as the Sentry release (`ternyxmimosa@0.10.2`). dlt replaced it with its own version.
+  The name no longer has a "v" before the version, so Sentry can order releases by version.
+
 ## [0.10.1] 2026-12-28
 ### Fixed
 - Stop passing dlt import/export schema paths. They do not exist in Cloud Run, so every cold start raised a
